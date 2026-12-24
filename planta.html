@@ -558,6 +558,10 @@
           <i data-lucide="clipboard-list" width="15" height="15"></i>
           <span>Resumen de Alistamiento</span>
         </button>
+        <button type="button" class="ctrl-btn" onclick="cleanupAbandoned()" title="Elimina filas 'Iniciado en Wompi' sin pago completado">
+          <i data-lucide="trash-2" width="15" height="15"></i>
+          <span>Limpiar Sin Pago</span>
+        </button>
         <button type="button" id="btn-sound" class="ctrl-btn is-on" onclick="toggleSound()">
           <i data-lucide="volume-2" width="15" height="15"></i>
           <span>Alerta Sonora: ON</span>
@@ -933,6 +937,28 @@
       }).join('');
 
       if (window.lucide) lucide.createIcons();
+    }
+
+    async function cleanupAbandoned() {
+      if (!confirm('¿Eliminar de Google Sheets las filas vacías o que digan "Iniciado en Wompi" sin transacción? (Los pedidos pagados, rechazados o de WhatsApp NO se borran).')) return;
+      showToast('Limpiando registros incompletos en Google Sheets...');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'cleanup_abandoned', pin: activePin })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast(`🧹 Limpieza completa: ${data.removedCount} fila(s) eliminada(s).`);
+          await fetchOrders(false);
+        } else {
+          showToast(data.error || 'No se pudo ejecutar la limpieza.');
+        }
+      } catch (err) {
+        showToast('Error de red al limpiar registros.');
+      }
     }
 
     async function updateOrder(orderId, fulfillmentStatus, paymentStatus) {

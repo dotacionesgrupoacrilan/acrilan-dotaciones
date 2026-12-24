@@ -1602,7 +1602,7 @@
       wompiBtn.innerHTML = '<span>Preparando pago seguro Wompi...</span>';
 
       try {
-        const payload = {
+        const orderPayload = {
           orderId: d.orderId,
           timestamp: new Date().toLocaleString('es-CO'),
           customerName: d.customer.name,
@@ -1620,15 +1620,19 @@
           subtotal: d.totals.subtotal,
           discount: d.totals.discountAmt,
           shippingCost: d.totals.shippingCost,
-          grandTotal: d.totals.grandTotal,
-          status: 'Iniciado en Wompi'
+          grandTotal: d.totals.grandTotal
         };
 
+        // 1. Solicitar únicamente la firma SHA-256 segura (sin crear fila basura todavía)
         const res = await fetch(STORE_CONFIG.googleSheetWebhookUrl, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            action: 'sign_wompi',
+            orderId: d.orderId,
+            grandTotal: d.totals.grandTotal
+          })
         });
         const signed = await res.json();
         if (!signed || !signed.ok || !signed.signature) {
@@ -1656,23 +1660,25 @@
 
         checkout.open(function (result) {
           const tx = result && result.transaction ? result.transaction : null;
-          const status = tx ? tx.status : 'CERRADO';
-          const txId = tx ? tx.id : 'N/A';
+          if (!tx) {
+            // El usuario cerró la ventana sin completar el intento de pago: no ensuciamos Google Sheets
+            showToast('Pago cancelado. Tu carrito sigue guardado.');
+            return;
+          }
 
-          // Actualizar estado en Google Sheets
+          const status = tx.status || 'PENDING';
+          const txId = tx.id || '';
+
+          // 2. Registrar en Google Sheets solo cuando Wompi devuelve una transacción real
           fetch(STORE_CONFIG.googleSheetWebhookUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({
-              action: 'update_status',
-              orderId: d.orderId,
+            body: JSON.stringify(Object.assign({
+              action: 'record_wompi_result',
               status: status,
-              transactionId: txId,
-              customerName: d.customer.name,
-              customerPhone: d.customer.phone,
-              grandTotal: d.totals.grandTotal
-            })
+              transactionId: txId
+            }, orderPayload))
           }).catch(() => {});
 
           const msg = buildWhatsAppMessage(d, { status, id: txId });
