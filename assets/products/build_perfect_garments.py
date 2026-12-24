@@ -43,50 +43,43 @@ def hex_to_rgb(hex_str):
     h = hex_str.lstrip('#')
     return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
 
-# Model specifications mapped to masks and fabric properties
+# Model specifications mapped to EXACT catalog pages (p12-p21) and their calibrated masks
 CATALOG_SPECS = {
     'polo-premium': [
         {
-            'file': 'sample_p12_xref74.png',
-            'mask_fn': mask_polo_premium,
-            'is_dark': False, 'is_light': False, 'ref_lum': 128
-        }
-    ],
-    'tshirt-180': [
-        {
-            'file': 'sample_p13_xref80.png',
-            'mask_fn': mask_tshirt_180,
-            'is_dark': False, 'is_light': False, 'ref_lum': 128
-        }
-    ],
-    'tshirt-155': [
-        {
-            'file': 'sample_p14_xref88.png',
-            'mask_fn': mask_tshirt_155,
-            'is_dark': True, 'is_light': False, 'ref_lum': 128
-        }
-    ],
-    'tshirt-vneck': [
-        {
+            # Catálogo Pág. 15: Polo Premium Manga Corta 50-50% Polialgodón, Piqué, 200g
             'file': 'sample_p15_xref98.png',
             'mask_fn': mask_tshirt_vneck,
             'is_dark': True, 'is_light': False, 'ref_lum': 128
         }
     ],
-    'full-polo-couple': [
+    'tshirt-180': [
         {
-            'file': 'sample_p16_xref109.png',
-            'mask_fn': mask_full_polo_woman,
-            'is_dark': True, 'is_light': False, 'ref_lum': 128
-        },
-        {
-            'file': 'sample_p16_xref107.png',
-            'mask_fn': mask_full_polo_man,
-            'is_dark': False, 'is_light': True, 'ref_lum': 185
+            # Catálogo Pág. 12: T-Shirt Cuello Redondo 100% Algodón Peinado, 180g, Cuello rib Doble
+            'file': 'sample_p12_xref74.png',
+            'mask_fn': mask_polo_premium,
+            'is_dark': False, 'is_light': False, 'ref_lum': 128
         }
     ],
-    'full-tshirt-couple': [
+    'tshirt-155': [
         {
+            # Catálogo Pág. 13: T-Shirt Cuello Redondo 100% Algodón, 155g, Rib 1x1
+            'file': 'sample_p13_xref80.png',
+            'mask_fn': mask_tshirt_180,
+            'is_dark': False, 'is_light': False, 'ref_lum': 128
+        }
+    ],
+    'tshirt-vneck': [
+        {
+            # Catálogo Pág. 14: T-Shirt Cuello V 100% Algodón Peinado, 155g, Rib 1x1
+            'file': 'sample_p14_xref88.png',
+            'mask_fn': mask_tshirt_155,
+            'is_dark': True, 'is_light': False, 'ref_lum': 128
+        }
+    ],
+    'full-polo-couple': [
+        {
+            # Catálogo Pág. 17: Polo Premium Manga Corta Caballero y Dama
             'file': 'sample_p17_xref126.png',
             'mask_fn': mask_full_tshirt_woman,
             'is_dark': False, 'is_light': True, 'ref_lum': 150
@@ -97,8 +90,22 @@ CATALOG_SPECS = {
             'is_dark': False, 'is_light': False, 'ref_lum': 128
         }
     ],
+    'full-tshirt-couple': [
+        {
+            # Catálogo Pág. 16: T-Shirt Cuello Redondo Manga Corta Caballero y Dama
+            'file': 'sample_p16_xref109.png',
+            'mask_fn': mask_full_polo_woman,
+            'is_dark': True, 'is_light': False, 'ref_lum': 128
+        },
+        {
+            'file': 'sample_p16_xref107.png',
+            'mask_fn': mask_full_polo_man,
+            'is_dark': False, 'is_light': True, 'ref_lum': 185
+        }
+    ],
     'full-tshirt-long': [
         {
+            # Catálogo Pág. 18: T-Shirt Cuello Redondo Manga Larga para Caballero
             'file': 'sample_p18_xref135.png',
             'mask_fn': mask_full_tshirt_long,
             'is_dark': True, 'is_light': False, 'ref_lum': 128
@@ -106,20 +113,23 @@ CATALOG_SPECS = {
     ],
     'full-tank-top': [
         {
-            'file': 'sample_p19_xref142.png',
-            'mask_fn': mask_full_tank_top,
-            'is_dark': False, 'is_light': True, 'ref_lum': 185
-        }
-    ],
-    'full-underwear-tank': [
-        {
+            # Catálogo Pág. 20: Tank Top para Dama
             'file': 'sample_p20_xref147.png',
             'mask_fn': mask_full_underwear_tank,
             'is_dark': False, 'is_light': True, 'ref_lum': 145
         }
     ],
+    'full-underwear-tank': [
+        {
+            # Catálogo Pág. 19: Interior Cuello Redondo y Cuello V - Esqueleto Caballero
+            'file': 'sample_p19_xref142.png',
+            'mask_fn': mask_full_tank_top,
+            'is_dark': False, 'is_light': True, 'ref_lum': 185
+        }
+    ],
     'full-kids-tshirt': [
         {
+            # Catálogo Pág. 21: Mini T-Shirt Cuello Redondo Manga Corta para Niño
             'file': 'sample_p21_xref155.png',
             'mask_fn': mask_full_kids_girl,
             'is_dark': False, 'is_light': False, 'ref_lum': 128
