@@ -1040,6 +1040,23 @@
     /* Catálogo de Inventario Liso (Precios editables en COP IVA incluido) */
     const STORE_PRODUCTS = [
       {
+        id: 'prueba-wompi',
+        name: 'Producto de Prueba Wompi (Temporal)',
+        category: 'tshirt',
+        categoryLabel: 'Prueba Wompi',
+        price: 500, // Producto temporal de prueba (6 uds = $3.000 COP, supera mínimo $1.500 de Wompi)
+        fabric: 'Ítem temporal para validar pagos reales con Wompi y Terminal de Planta',
+        sizes: ['M'],
+        sizeTable: {
+          headers: ['Talla', 'M'],
+          chest: ['Ancho Pecho', '51 cm'],
+          length: ['Largo Total', '71 cm']
+        },
+        colors: [
+          { name: 'Prueba Estándar', hex: '#1f6f68' }
+        ]
+      },
+      {
         id: 'polo-premium',
         name: 'Polo Premium Manga Corta Caballero',
         category: 'polo',
@@ -1147,7 +1164,7 @@
     let currentFilter = 'all';
     const cardState = {};
     STORE_PRODUCTS.forEach(p => {
-      cardState[p.id] = { colorIdx: 0, size: p.sizes.includes('M') ? 'M' : p.sizes[0], qty: 3 };
+      cardState[p.id] = { colorIdx: 0, size: p.sizes.includes('M') ? 'M' : p.sizes[0], qty: p.id === 'prueba-wompi' ? 6 : 3 };
     });
 
     let cart = [];
@@ -1163,6 +1180,7 @@
     }
 
     function getVariantImg(productId, colorIdx) {
+      if (productId === 'prueba-wompi') return 'assets/products/polo-premium.jpg';
       return `assets/products/variants/${productId}_c${colorIdx}.jpg`;
     }
 
