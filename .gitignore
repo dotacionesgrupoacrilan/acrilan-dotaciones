@@ -23,3 +23,14 @@ $RECYCLE.BIN/
 *.tmp
 *.temp
 *.log
+
+# Private prospect databases & internal working folders (do not publish)
+*.csv
+*.xlsx
+marketing/
+assets/REELS NOV 2026/
+assets/Captura de pantalla*
+google_sheets_script.gs
+
+# Sellbird local outreach platform
+sellbird/

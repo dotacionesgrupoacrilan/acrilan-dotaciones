@@ -2271,6 +2271,377 @@
         display: none;
       }
     }
+
+    /* ============================================================
+       PREMIUM EDITORIAL DESIGN SYSTEM UPGRADE (GRUPO ACRILAN)
+       Mantiene identidad oficial (Teal #1f6f68, Azul #0f62fe,
+       Montserrat + Poppins) elevando elegancia, profundidad y aire.
+       ============================================================ */
+    :root {
+      --background: #eef2f6;
+      --surface-container-low: #f4f7fa;
+      --surface-container: #e6ecf2;
+      --outline-variant: #cbd5e1;
+      --outline-strong: #94a3b8;
+      --shadow-1: 0 3px 10px -2px rgba(15, 23, 42, 0.10), 0 1px 4px rgba(15, 23, 42, 0.07);
+      --shadow-card: 0 10px 28px -8px rgba(15, 23, 42, 0.14), 0 3px 8px -2px rgba(15, 23, 42, 0.08);
+      --shadow-card-hover: 0 20px 42px -10px rgba(15, 23, 42, 0.20), 0 6px 16px -4px rgba(31, 111, 104, 0.14);
+      --rounded-sm: 8px;
+      --rounded: 12px;
+      --rounded-md: 16px;
+    }
+
+    /* Fondos de sección con contraste real respecto a las tarjetas blancas #ffffff */
+    .section-hero-block,
+    .section-lineas-block,
+    .section-logistica-block,
+    .section-flujo-block,
+    .section-faq-block,
+    #contacto {
+      background: #eef2f6 !important;
+    }
+    .section-catalogo-block,
+    .section-cotizador-block {
+      background: #e5ebf2 !important;
+    }
+    .section-esg-block {
+      background: linear-gradient(180deg, #e2f5ec 0%, #eaf1f6 100%) !important;
+    }
+    .layer, .layer-white, .trust-bar, .step-item, .kpi-tile, .output-tile {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      box-shadow: var(--shadow-card) !important;
+      border-radius: 14px !important;
+    }
+    .section-matriz-block .layer,
+    .section-matriz-block .kpi-tile {
+      background: rgba(15, 23, 42, 0.86) !important;
+      border: 1.5px solid rgba(148, 163, 184, 0.32) !important;
+    }
+
+    /* Typography polish */
+    .headline, .trust-title {
+      letter-spacing: -0.025em;
+      font-weight: 800;
+    }
+    .headline strong {
+      background: linear-gradient(120deg, #134e48 0%, #1f6f68 60%, #0f62fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-head-dark .headline-dark strong {
+      background: linear-gradient(120deg, #5eead4 0%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .lede {
+      font-weight: 400;
+      color: #475569;
+      line-height: 1.7;
+    }
+
+    /* Glass Sticky Header */
+    .site-header {
+      height: 74px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+    }
+    .top-nav {
+      gap: 6px;
+    }
+    .top-nav .nav-link {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #334155;
+      padding: 7px 10px;
+      border-radius: 8px;
+      transition: color 0.2s ease, background 0.2s ease;
+    }
+    .top-nav .nav-link:hover {
+      color: var(--acrilan-teal-dark);
+      background: rgba(31, 111, 104, 0.08);
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, #1f6f68 0%, #134e48 100%) !important;
+      border: none !important;
+      border-radius: 10px !important;
+      box-shadow: 0 6px 16px -4px rgba(31, 111, 104, 0.42);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px -4px rgba(31, 111, 104, 0.52);
+    }
+    .nav-btn-size {
+      border-radius: 10px !important;
+      font-weight: 700 !important;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-btn-size:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px -4px rgba(15, 23, 42, 0.14);
+    }
+
+    /* Cinematic Hero Banner & Dark Obsidian Ribbon */
+    .hero-banner-wrapper {
+      background: radial-gradient(circle at 50% 20%, #162238 0%, #070b14 75%);
+    }
+    .hero-banner-container {
+      border-radius: 0 0 18px 18px;
+      box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: none;
+    }
+    .hero-action-ribbon {
+      background: linear-gradient(180deg, rgba(11, 17, 32, 0.96) 0%, #090f1d 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .btn-ribbon-primary {
+      background: linear-gradient(135deg, #1f6f68 0%, #0f62fe 100%);
+      border-radius: 10px;
+      box-shadow: 0 8px 20px -6px rgba(15, 98, 254, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-ribbon-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(15, 98, 254, 0.65);
+    }
+    .btn-ribbon-secondary {
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .btn-ribbon-secondary:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(94, 234, 212, 0.55);
+      transform: translateY(-1px);
+    }
+
+    /* Section Spacing & Subtle Editorial Rhythm */
+    .section-block {
+      padding: 5.25rem 0;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07);
+    }
+    .section-brand-accent-bar {
+      height: 3px;
+      background: linear-gradient(90deg, #134e48 0%, #1f6f68 45%, #0f62fe 100%);
+      opacity: 0.9;
+    }
+    .section-badge-pill {
+      background: rgba(31, 111, 104, 0.08);
+      border: 1px solid rgba(31, 111, 104, 0.25);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+    }
+
+    /* Hero Trust Column & Executive Express Form */
+    .institutional-trust-col {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-top: 4px solid var(--acrilan-teal);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+    }
+    .express-form-card {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-top: 4px solid var(--acrilan-teal) !important;
+      border-radius: 16px !important;
+      padding: 2rem !important;
+      box-shadow: 0 18px 42px -12px rgba(15, 23, 42, 0.18), 0 4px 12px -2px rgba(15, 23, 42, 0.08) !important;
+    }
+    .field-input, .field-select {
+      background: #f4f7fa;
+      border: 1.5px solid #94a3b8;
+      border-radius: 10px;
+      padding: 10px 13px;
+      transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .field-input:focus, .field-select:focus {
+      background: #ffffff;
+      border-color: var(--acrilan-teal);
+      box-shadow: 0 0 0 3px rgba(31, 111, 104, 0.14);
+      outline: none;
+    }
+
+    /* Premium Buttons */
+    .btn {
+      border-radius: 10px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #1f6f68 0%, #134e48 100%);
+      border: none;
+      box-shadow: 0 8px 20px -6px rgba(31, 111, 104, 0.48);
+    }
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #185e58 0%, #0f3f3a 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px -6px rgba(31, 111, 104, 0.58);
+    }
+    .btn-secondary {
+      background: #ffffff;
+      border: 1px solid rgba(15, 23, 42, 0.16);
+      color: var(--on-surface);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .btn-secondary:hover {
+      border-color: var(--acrilan-teal);
+      color: var(--acrilan-teal-dark);
+      background: #f7fbfa;
+      transform: translateY(-1px);
+    }
+
+    /* Metrics, CST Box & Clients Wall */
+    .cst-compliance-box {
+      background: #edf6f5;
+      border: 1.5px solid #1f6f68;
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .cst-date-badge {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+    .b2b-metric-item {
+      background: #f4f7fa;
+      border: 1.5px solid #cbd5e1;
+      border-top: 3px solid var(--acrilan-teal);
+      border-radius: 12px;
+      padding: 14px 14px;
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, 0.09);
+    }
+    .b2b-metric-item strong {
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+      color: var(--acrilan-teal-dark);
+    }
+    .client-card-item {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      color: #1e293b;
+      background: #f4f7fa;
+      box-shadow: 0 2px 5px rgba(15, 23, 42, 0.06);
+    }
+    .client-card-item:hover {
+      background: #ffffff;
+      border-color: var(--acrilan-teal);
+      color: var(--acrilan-teal-dark);
+      box-shadow: 0 10px 20px -8px rgba(31, 111, 104, 0.26);
+    }
+    .certs-box-container {
+      background: #e6f4f2;
+      border: 1.5px solid #1f6f68;
+      border-radius: 14px;
+    }
+    .cert-badge-tag {
+      border: 1.5px solid #1f6f68;
+      border-radius: 999px;
+      padding: 5px 12px;
+    }
+
+    /* Sector Cards, Logistics Cards & FAQ */
+    .b2b-sector-card, .b2b-logistic-card, .faq-card-item {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .b2b-sector-card:hover, .b2b-logistic-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--acrilan-teal);
+    }
+    .b2b-sector-header {
+      background: #f4f7fa;
+      border-bottom: 1.5px solid #cbd5e1;
+    }
+    .b2b-sector-icon, .b2b-logistic-icon {
+      background: linear-gradient(135deg, #dff2ef 0%, #c6e8e3 100%);
+      border: 1.5px solid rgba(31, 111, 104, 0.35);
+      border-radius: 12px;
+    }
+    .b2b-tag {
+      background: #eef2f6;
+      border: 1px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+
+    /* Catalog Cards Studio Look */
+    .product-card {
+      background: #ffffff !important;
+      border: 1.5px solid #cbd5e1 !important;
+      border-radius: 16px !important;
+      box-shadow: var(--shadow-card) !important;
+      overflow: hidden;
+      transition: transform 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out), border-color 0.24s ease !important;
+    }
+    .product-card:hover {
+      transform: translateY(-5px) !important;
+      box-shadow: var(--shadow-card-hover) !important;
+      border-color: var(--acrilan-teal) !important;
+    }
+    .product-media {
+      background: radial-gradient(circle at 50% 45%, #ffffff 0%, #edf2f7 100%) !important;
+      border-bottom: 1.5px solid #cbd5e1 !important;
+    }
+
+    /* Dark Industrial Matrix Section — Frosted Slate Luxury */
+    .section-matriz-block {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(31, 111, 104, 0.26) 0%, transparent 48%),
+        radial-gradient(circle at 85% 80%, rgba(15, 98, 254, 0.18) 0%, transparent 48%),
+        #080e1a;
+    }
+    .section-matriz-block .pipeline-btn {
+      background: rgba(30, 41, 59, 0.68);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 12px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .section-matriz-block .pipeline-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(30, 41, 59, 0.92);
+    }
+    .section-matriz-block .pipeline-btn.is-active {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: #5eead4;
+      border-top: 3px solid #5eead4;
+      box-shadow: 0 12px 28px -8px rgba(45, 212, 191, 0.28);
+    }
+    .section-matriz-block .layer {
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: 16px;
+      box-shadow: 0 20px 44px -14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Floating WhatsApp Button Refined */
+    .floating-wa-btn {
+      background: linear-gradient(135deg, #25D366 0%, #1aa850 100%);
+      box-shadow: 0 12px 28px -6px rgba(37, 211, 102, 0.50), 0 4px 10px rgba(0, 0, 0, 0.14);
+    }
+    .floating-wa-badge {
+      background: #0b1120;
+      letter-spacing: 0.04em;
+    }
 </style>
 </head>
 <body>
@@ -2291,6 +2662,10 @@
         <a class="nav-link" href="#matriz">Planta Cali</a>
         <a class="nav-link" href="#flujo">Proceso 4 Pasos</a>
         <a class="nav-link" href="#faq">Preguntas B2B</a>
+        <a class="nav-btn-size" href="tienda.html" style="border-color: var(--acrilan-teal); color: var(--acrilan-teal-dark); background: var(--acrilan-teal-light);">
+          <i data-lucide="shopping-bag" width="14" height="14" aria-hidden="true"></i>
+          <span>Tienda Directa (Desde 6 uds)</span>
+        </a>
         <a class="nav-cta" href="#express-form">
           <i data-lucide="file-check" width="16" height="16" aria-hidden="true"></i>
           <span>Cotización Corporativa (+100)</span>
@@ -2409,30 +2784,30 @@
             </div>
           </div>
 
-          <!-- Hard Metrics: Operational Muscle for B2B -->
+          <!-- Hard Metrics: Operational Muscle for B2B (Brochure Oficial) -->
           <div class="b2b-metrics-grid" aria-label="Métricas de capacidad operativa Grupo Acrilan">
             <div class="b2b-metric-item">
-              <strong>+500.000</strong>
-              <span>Prendas entregadas / año</span>
+              <strong>7.200.000</strong>
+              <span>Prendas / año capacidad anual</span>
             </div>
             <div class="b2b-metric-item">
-              <strong>600.000</strong>
-              <span>Uds/mes capacidad confección</span>
+              <strong>+20.000 m²</strong>
+              <span>Planta física · +600 empleados</span>
             </div>
             <div class="b2b-metric-item">
               <strong>170 TN/mes</strong>
               <span>Tejeduría y tintorería propia</span>
             </div>
             <div class="b2b-metric-item">
-              <strong>99.4%</strong>
-              <span>Entregas a tiempo auditadas</span>
+              <strong>+45 años</strong>
+              <span>+300 clientes · 35% exportación</span>
             </div>
           </div>
 
-          <!-- 13 Institutional Clients Grid -->
+          <!-- 14 Institutional Clients Grid (Brochure Oficial) -->
           <div>
             <span class="label" style="font-size: 0.72rem; color: var(--on-surface-variant); margin-bottom: 6px; display: block;">
-              CLIENTES INSTITUCIONALES QUE CONFÍAN EN NUESTRA PLANTA:
+              CLIENTES INSTITUCIONALES QUE CONFÍAN EN NUESTRA PLANTA (+300 CLIENTES · 8 PAÍSES):
             </span>
             <div class="clients-grid-display" aria-label="Clientes institucionales de Textiles Acrilán">
               <div class="client-card-item"><span>TOTTO</span></div>
@@ -2443,6 +2818,7 @@
               <div class="client-card-item"><span>FALABELLA</span></div>
               <div class="client-card-item"><span>ÉXITO</span></div>
               <div class="client-card-item"><span>CENCOSUD</span></div>
+              <div class="client-card-item"><span>COLGATE</span></div>
               <div class="client-card-item"><span>PILATOS</span></div>
               <div class="client-card-item"><span>BIG JOHN</span></div>
               <div class="client-card-item"><span>TICKET</span></div>
@@ -2454,7 +2830,7 @@
           <!-- Quality Certifications Box -->
           <div class="certs-box-container">
             <span class="label" style="color: var(--acrilan-teal-dark); font-weight: 700; letter-spacing: 0.05em; font-size: 0.72rem;">
-              AUDITORÍAS Y CERTIFICACIONES INTERNACIONALES:
+              AUDITORÍAS, CERTIFICACIONES E INSUMOS SOSTENIBLES:
             </span>
             <div class="certs-chips-list">
               <span class="cert-badge-tag">
@@ -2468,6 +2844,10 @@
               <span class="cert-badge-tag">
                 <i data-lucide="check-circle" width="14" height="14" aria-hidden="true"></i>
                 DISNEY FAMA CERTIFIED
+              </span>
+              <span class="cert-badge-tag">
+                <i data-lucide="check-circle" width="14" height="14" aria-hidden="true"></i>
+                INSUMOS BLUESIGN · GATEWAY · GOTS
               </span>
             </div>
           </div>
@@ -2547,23 +2927,23 @@
               </div>
 
               <div class="field-group">
-                <label class="field-label">Líneas de dotación requeridas (Seleccione las que apliquen):</label>
+                <label class="field-label">Líneas de producto requeridas (Seleccione las que apliquen):</label>
                 <div class="b2b-check-grid" style="margin-top: 4px;">
                   <label class="b2b-check-item">
                     <input type="checkbox" id="line-ind" checked>
-                    <span>Industrial y Operativa (Driles, jeans, polos)</span>
+                    <span>Polos Corporativos Piqué 200g (Stock / Full Package)</span>
                   </label>
                   <label class="b2b-check-item">
                     <input type="checkbox" id="line-adm" checked>
-                    <span>Administrativa (Camisas Oxford, blazers)</span>
+                    <span>T-Shirts 100% Algodón 155g y 180g (Redondo / V)</span>
                   </label>
                   <label class="b2b-check-item">
                     <input type="checkbox" id="line-salud">
-                    <span>Salud / Alimentos (Antifluido Lafayette)</span>
+                    <span>Full Package (Wovens, Fleece, Manga Larga, Tanks)</span>
                   </label>
                   <label class="b2b-check-item">
                     <input type="checkbox" id="line-epp">
-                    <span>Calzado de Seguridad y EPP (Botas, cascos)</span>
+                    <span>Personalización In-House (Estampado / Bordado)</span>
                   </label>
                 </div>
               </div>
@@ -2624,122 +3004,122 @@
         </div>
 
         <div class="b2b-sectors-grid">
-          <!-- Sector 1: Industrial y Operativa -->
+          <!-- Línea 1: Polos Corporativos -->
           <article class="b2b-sector-card">
             <div class="b2b-sector-header">
               <div class="b2b-sector-icon">
-                <i data-lucide="hard-hat" width="24" height="24" aria-hidden="true"></i>
+                <i data-lucide="shirt" width="24" height="24" aria-hidden="true"></i>
               </div>
               <div>
-                <h3 class="b2b-sector-title">Línea Industrial y Operativa</h3>
-                <p class="b2b-sector-subtitle">Manufactura, logística, hidrocarburos, construcción y puertos</p>
+                <h3 class="b2b-sector-title">Polos Corporativos y Dotación Operativa</h3>
+                <p class="b2b-sector-subtitle">Inventario liso de entrega inmediata o Full Package desde 380 uds</p>
               </div>
             </div>
             <div class="b2b-sector-body">
               <p class="b2b-sector-desc">
-                Prendas de alta tenacidad construidas para soportar fricción, tracción y ciclos continuos de lavado industrial pesado sin perder tono ni descoserse.
+                Camisas tipo polo de alta durabilidad tejidas y confeccionadas en nuestra planta de Cali, diseñadas para jornadas intensivas y lavados frecuentes sin deformación.
               </p>
               <ul class="b2b-specs-list">
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Pantalones y overoles en dril pesado 100% algodón y mezclas poliéster/algodón vulcano 250g.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Jeans industriales de 14 oz prelavados con costuras triples y remaches de refuerzo.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Camisas tipo polo en tejido piqué 200 g/m² con cuello indeformable y termofijado en rama.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Chaquetas térmicas y chalecos con cintas reflectivas certificadas 3M (normas ANSI/ISEA 107 y NTC 5531).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Polo Premium 50/50 Polialgodón en tejido Piqué 200 g/m² (10 colores en stock inmediato).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Cuello y puños estructurados indeformables con acabado termofijado en rama.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Desarrollo Full Package en pares Dama y Caballero con tonos Pantone corporativos desde 380 uds.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Personalización directa con bordado HD, apliques o estampado textil en planta.</li>
               </ul>
               <div class="b2b-sector-tags">
-                <span class="b2b-tag">Dril Vulcano</span>
-                <span class="b2b-tag">Jean 14 oz</span>
-                <span class="b2b-tag">Cintas Reflectivas 3M</span>
-                <span class="b2b-tag">Costura Triple</span>
+                <span class="b2b-tag">Piqué 200 g/m²</span>
+                <span class="b2b-tag">Stock 10 Colores</span>
+                <span class="b2b-tag">Dama / Caballero</span>
+                <span class="b2b-tag">MOQ 380 Full Package</span>
               </div>
             </div>
           </article>
 
-          <!-- Sector 2: Administrativa y Corporativa -->
+          <!-- Línea 2: T-Shirts Inventario Liso -->
           <article class="b2b-sector-card">
             <div class="b2b-sector-header">
               <div class="b2b-sector-icon">
-                <i data-lucide="briefcase" width="24" height="24" aria-hidden="true"></i>
+                <i data-lucide="layers" width="24" height="24" aria-hidden="true"></i>
               </div>
               <div>
-                <h3 class="b2b-sector-title">Línea Administrativa y Corporativa</h3>
-                <p class="b2b-sector-subtitle">Atención al cliente, sedes corporativas, banca, ventas y gerencia</p>
+                <h3 class="b2b-sector-title">T-Shirts 100% Algodón en Inventario Liso</h3>
+                <p class="b2b-sector-subtitle">Entrega inmediata para reposiciones ágiles o lotes desde 6 prendas</p>
               </div>
             </div>
             <div class="b2b-sector-body">
               <p class="b2b-sector-desc">
-                Elegancia corporativa con horma ergonómica masculina y femenina. Imagen institucional impecable con telas de fácil planchado y máxima frescura.
+                Tejido de punto 100% algodón y algodón peinado fabricado en nuestras 31 tejedoras circulares, con solidez reactiva de color y disponibilidad permanente en bodega Cali.
               </p>
               <ul class="b2b-specs-list">
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Camisas y blusas ejecutivas en tela Oxford, fil a fil y popelina con tecnología Easy Care.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Blazers corporativos y sastres estructurados en paño liviano de caída perfecta.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Pantalones de vestir clásicos y gabardinas con pretina reforzada y costuras invisibles.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Variedad de cuellos (italiano, francés, camisero) y acabados con personalización discreta.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> T-Shirt Cuello Redondo 180 g/m² en 100% Algodón Peinado con cuello rib doble (8 colores).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> T-Shirt Cuello Redondo 155 g/m² en 100% Algodón con rib 1x1, fresca y liviana (10 colores).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> T-Shirt Cuello V 155 g/m² en 100% Algodón Peinado con rib 1x1 (10 colores, tallas XS a XL).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Disponible también para compra directa al público y pymes desde 6 prendas en nuestra <a href="tienda.html" style="color:var(--acrilan-teal-dark); font-weight:700;">Tienda Directa</a>.</li>
               </ul>
               <div class="b2b-sector-tags">
-                <span class="b2b-tag">Tela Oxford</span>
-                <span class="b2b-tag">Easy Care</span>
-                <span class="b2b-tag">Blazers Ejecutivos</span>
-                <span class="b2b-tag">Horma Dama / Caballero</span>
+                <span class="b2b-tag">Algodón Peinado 180g</span>
+                <span class="b2b-tag">Algodón 155g</span>
+                <span class="b2b-tag">Cuello Redondo y V</span>
+                <span class="b2b-tag">Entrega Inmediata</span>
               </div>
             </div>
           </article>
 
-          <!-- Sector 3: Salud, Alimentos y Servicios -->
+          <!-- Línea 3: Full Package Textil -->
           <article class="b2b-sector-card">
             <div class="b2b-sector-header">
               <div class="b2b-sector-icon">
-                <i data-lucide="stethoscope" width="24" height="24" aria-hidden="true"></i>
+                <i data-lucide="sparkles" width="24" height="24" aria-hidden="true"></i>
               </div>
               <div>
-                <h3 class="b2b-sector-title">Línea Salud, Servicios y Alimentos</h3>
-                <p class="b2b-sector-subtitle">Clínicas, laboratorios, plantas de alimentos, aseo y hotelería</p>
+                <h3 class="b2b-sector-title">Full Package: Wovens, Fleece, Tanks y Línea Infantil</h3>
+                <p class="b2b-sector-subtitle">Desarrollo exclusivo desde el diseño textil hasta la prenda terminada</p>
               </div>
             </div>
             <div class="b2b-sector-body">
               <p class="b2b-sector-desc">
-                Prendas técnicas con barrera biológica y química que cumplen los estándares de bioseguridad del INVIMA, SGSST y normas internacionales de higiene.
+                Nuestra área interna de Diseño y Desarrollo (patronistas, diseñadores de modas y analistas de costos) confecciona colecciones y dotaciones a medida en múltiples bases textiles.
               </p>
               <ul class="b2b-specs-list">
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Conjuntos quirúrgicos (scrubs) en telas antifluido certificadas Lafayette y Fabricato.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Batas de laboratorio y médicas resistentes al lavado a 60°C y salpicaduras químicas (AATCC 22).</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Cofias, delantales impermeables y prendas con tecnología clororresistente que no se decoloran.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Telas antibacteriales con repelencia a partículas y rápido secado para uso diario intensivo.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> 5 familias textiles: <strong>T-Shirts, Polos, Tanks, Wovens (tejido plano) y Fleece</strong> (buzos/chaquetas).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> T-Shirt Manga Larga operativa para protección solar en agroindustria, logística y campo.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Camisetas interiores (cuello redondo, V y esqueleto), Tank Top para dama y Mini T-Shirt para niños.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Lotes flexibles desde 380 unidades en Polos y 550 unidades en T-Shirts, más marca propia <strong>TOMLAND</strong>.</li>
               </ul>
               <div class="b2b-sector-tags">
-                <span class="b2b-tag">Antifluido Lafayette</span>
-                <span class="b2b-tag">Lavado 60°C</span>
-                <span class="b2b-tag">Clororresistencia</span>
-                <span class="b2b-tag">Barrera Biológica</span>
+                <span class="b2b-tag">Wovens &amp; Fleece</span>
+                <span class="b2b-tag">Manga Larga</span>
+                <span class="b2b-tag">Tanks &amp; Niños</span>
+                <span class="b2b-tag">Marca TOMLAND</span>
               </div>
             </div>
           </article>
 
-          <!-- Sector 4: EPP y Calzado de Seguridad -->
+          <!-- Línea 4: Personalización In-House y Exportación -->
           <article class="b2b-sector-card">
             <div class="b2b-sector-header">
               <div class="b2b-sector-icon">
-                <i data-lucide="shield" width="24" height="24" aria-hidden="true"></i>
+                <i data-lucide="globe" width="24" height="24" aria-hidden="true"></i>
               </div>
               <div>
-                <h3 class="b2b-sector-title">Elementos de Protección Personal (EPP) y Calzado</h3>
-                <p class="b2b-sector-subtitle">Seguridad industrial integral en una sola factura y entrega unificada</p>
+                <h3 class="b2b-sector-title">Estampado, Bordado In-House y Exportación TLC</h3>
+                <p class="b2b-sector-subtitle">Capacidad integrada sin terceros · 35% de exportación a 8 países</p>
               </div>
             </div>
             <div class="b2b-sector-body">
               <p class="b2b-sector-desc">
-                Centralice la dotación legal completa (vestido + calzado + protección) con un solo proveedor auditado, simplificando la gestión de facturación y compras.
+                Control total de calidad y tiempos al operar estampación, bordado, colorimetría y logística internacional bajo el mismo techo en Cali (+20.000 m²).
               </p>
               <ul class="b2b-specs-list">
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Botas de seguridad dieléctricas con puntera de policarbonato no metálica o acero (ASTM F2413 / NTC-ISO 20345).</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Suelas de poliuretano bidensidad antideslizantes, resistentes a hidrocarburos y abrasión.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Calzado ergonómico liviano para personal de pie continuo en clínicas, cocinas y plantas.</li>
-                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Cascos de seguridad certificados ANSI Z89.1 Clase E, guantes mecánicos y protección auditiva/visual.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> <strong>Estampado (150.000 uds/mes):</strong> Pulpo automático eléctrico de 10 colores y pulpo manual de 8 colores (Textil, Descarga, Plastisol, Alta Densidad, Puff y Full Print).</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> <strong>Bordado (20.000 uds/mes):</strong> 2 máquinas bordadoras industriales con programa propio de digitalizado y vectorización.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> <strong>Exportación (35% de producción):</strong> Envíos a EE. UU., Canadá (0% arancel por TLC, 7 días tránsito marítimo a Miami), México, Costa Rica, Panamá, El Salvador, Ecuador y Perú.</li>
+                <li><i data-lucide="check" width="15" height="15" aria-hidden="true"></i> Insumos certificados <strong>BLUESIGN, GATEWAY y GOTS</strong>, 60% ahorro de agua y energía solar (-38,87 TN CO₂/año).</li>
               </ul>
               <div class="b2b-sector-tags">
-                <span class="b2b-tag">Dieléctrico ASTM F2413</span>
-                <span class="b2b-tag">Puntera No Metálica</span>
-                <span class="b2b-tag">Suela Bidensidad</span>
-                <span class="b2b-tag">EPP Certificado</span>
+                <span class="b2b-tag">150k Estampado/mes</span>
+                <span class="b2b-tag">20k Bordado/mes</span>
+                <span class="b2b-tag">TLC 0% USA/Canadá</span>
+                <span class="b2b-tag">BLUESIGN · GOTS</span>
               </div>
             </div>
           </article>
@@ -2924,7 +3304,7 @@
             </div>
             <h3 class="b2b-logistic-title">Bordado y estampado in-house de alta resistencia</h3>
             <p class="b2b-logistic-text">
-              Cero intermediarios que retrasen su pedido. Operamos 5 bordadoras computarizadas industriales y 4 pulpos automáticos en nuestra planta de Cali. Hilos de poliéster de alta tenacidad que resisten lavados industriales continuos sin desteñir ni deshilacharse.
+              Cero intermediarios que retrasen su pedido. Operamos <strong>2 bordadoras industriales (20.000 uds/mes)</strong> con digitalizado propio y <strong>estampación de 150.000 uds/mes</strong> (pulpo automático eléctrico de 10 colores + pulpo manual de 8 colores) directamente en nuestra planta de Cali.
             </p>
           </div>
 
@@ -4360,10 +4740,10 @@
       }
 
       const selectedLines = [];
-      if (document.getElementById('line-ind')?.checked) selectedLines.push('Industrial/Operativa');
-      if (document.getElementById('line-adm')?.checked) selectedLines.push('Administrativa');
-      if (document.getElementById('line-salud')?.checked) selectedLines.push('Salud/Alimentos');
-      if (document.getElementById('line-epp')?.checked) selectedLines.push('Calzado/EPP');
+      if (document.getElementById('line-ind')?.checked) selectedLines.push('Polos Corporativos Piqué 200g');
+      if (document.getElementById('line-adm')?.checked) selectedLines.push('T-Shirts Algodón 155g y 180g');
+      if (document.getElementById('line-salud')?.checked) selectedLines.push('Full Package (Wovens, Fleece, Manga Larga, Tanks)');
+      if (document.getElementById('line-epp')?.checked) selectedLines.push('Estampado / Bordado In-House');
 
       appState.expressDraft = {
         name: nameEl.value.trim(),
