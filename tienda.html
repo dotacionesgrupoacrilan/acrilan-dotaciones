@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://checkout.wompi.co/widget.js"></script>
   <style>
     :root {
       --bg: #f8fafc;
@@ -963,10 +964,14 @@
         </form>
       </div>
 
-      <div class="drawer-foot">
-        <button type="submit" form="checkout-form" id="btn-submit-order" class="btn-checkout" disabled>
-          <i data-lucide="message-circle" width="18" height="18"></i>
-          <span>Enviar pedido por WhatsApp y recibir Link Wompi</span>
+      <div class="drawer-foot" style="display:flex; flex-direction:column; gap:8px;">
+        <button type="submit" form="checkout-form" id="btn-submit-wompi" class="btn-checkout" style="background: linear-gradient(135deg, #1f6f68 0%, #0f62fe 100%); box-shadow: 0 10px 22px -6px rgba(15, 98, 254, 0.45);" disabled>
+          <i data-lucide="credit-card" width="18" height="18"></i>
+          <span>Pagar ahora con Wompi (PSE / Nequi / Tarjeta)</span>
+        </button>
+        <button type="button" id="btn-submit-wa" class="btn-checkout" onclick="submitOrderWhatsApp()" disabled>
+          <i data-lucide="message-circle" width="17" height="17"></i>
+          <span>Prefiero confirmar pedido por WhatsApp</span>
         </button>
       </div>
     </aside>
@@ -1013,8 +1018,9 @@
        ========================================================================= */
     const STORE_CONFIG = {
       whatsappNumber: '573022966045', // Número WhatsApp donde llegan las órdenes
-      // Pega aquí la URL de tu Google Apps Script (ver archivo google_sheets_script.gs)
-      googleSheetWebhookUrl: '',
+      wompiPublicKey: 'pub_prod_Qbbpyrh0A6NrYXKvSvnxLdlOGs7padUa', // Llave Pública oficial Wompi
+      // Pega aquí la URL /exec de tu Google Apps Script (calcula la firma SHA-256 segura + guarda en Google Sheets)
+      googleSheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbz2DutgEX8VcILsfWdNELZ1LUhCyv5mYlFSt0y7WXPFD6VOjMGkph2i2dce05juDnlj6g/exec',
       minTotalItems: 6,
       minPolosWhenMixed: 3,
       minTshirtsWhenMixed: 3,
@@ -1446,8 +1452,10 @@
         </div>
       `;
 
-      const submitBtn = document.getElementById('btn-submit-order');
-      submitBtn.disabled = !rule.valid;
+      const wompiBtn = document.getElementById('btn-submit-wompi');
+      const waBtn = document.getElementById('btn-submit-wa');
+      if (wompiBtn) wompiBtn.disabled = !rule.valid;
+      if (waBtn) waBtn.disabled = !rule.valid;
 
       if (window.lucide) lucide.createIcons();
     }
@@ -1508,14 +1516,14 @@
       return `ACR-${yy}${mm}${dd}-${rnd}`;
     }
 
-    async function submitOrder(event) {
-      event.preventDefault();
+    function getCheckoutData() {
+      const form = document.getElementById('checkout-form');
+      if (!form.reportValidity()) return null;
       const rule = evaluateRules();
       if (!rule.valid) {
-        showToast('Completa el lote mínimo antes de enviar el pedido.');
-        return;
+        showToast('Completa el lote mínimo antes de continuar.');
+        return null;
       }
-
       const totals = calculateTotals();
       const orderId = generateOrderCode();
       const customer = {
@@ -1528,75 +1536,201 @@
         address: document.getElementById('co-address').value.trim(),
         notes: document.getElementById('co-notes').value.trim()
       };
-
       const itemsLines = cart.map(i =>
         `• ${i.qty}x ${i.name} | Color: ${i.colorName} | Talla: ${i.size} (${formatCOP(i.price * i.qty)})`
       ).join('\n');
 
-      const message =
-        `Hola Grupo Acrilan, quiero confirmar mi pedido de Tienda Directa para recibir el Link de Pago Wompi:\n\n` +
-        `🧾 *PEDIDO:* ${orderId}\n` +
-        `👤 *Cliente:* ${customer.name}\n` +
-        `🪪 *Cédula/NIT:* ${customer.doc}\n` +
-        `📱 *Teléfono:* ${customer.phone}\n` +
-        `✉️ *Correo:* ${customer.email}\n` +
-        `📍 *Entrega:* ${customer.address}, ${customer.city} (${customer.zone})\n` +
-        (customer.notes ? `📝 *Notas:* ${customer.notes}\n` : '') +
-        `\n👕 *DETALLE DEL LOTE (${totals.totalQty} prendas):*\n${itemsLines}\n\n` +
-        `💵 *Subtotal:* ${formatCOP(totals.subtotal)}\n` +
-        (totals.discountPct > 0 ? `🏷️ *Descuento (${totals.discountPct}%):* -${formatCOP(totals.discountAmt)}\n` : '') +
-        `🚚 *Envío:* ${totals.shippingCost === 0 ? 'GRATIS' : formatCOP(totals.shippingCost)}\n` +
-        `✅ *TOTAL A PAGAR (LINK WOMPI): ${formatCOP(totals.grandTotal)}*`;
+      return { rule, totals, orderId, customer, itemsLines };
+    }
 
-      lastOrderSummary = message;
+    function buildWhatsAppMessage(d, txInfo) {
+      return (
+        `Hola Grupo Acrilan, te comparto mi pedido de Tienda Directa:\n\n` +
+        `🧾 *PEDIDO:* ${d.orderId}\n` +
+        (txInfo ? `💳 *WOMPI:* ${txInfo.status} (ID: ${txInfo.id})\n` : `💳 *PAGO:* Solicito Link de Pago Wompi\n`) +
+        `👤 *Cliente:* ${d.customer.name}\n` +
+        `🪪 *Cédula/NIT:* ${d.customer.doc}\n` +
+        `📱 *Teléfono:* ${d.customer.phone}\n` +
+        `✉️ *Correo:* ${d.customer.email}\n` +
+        `📍 *Entrega:* ${d.customer.address}, ${d.customer.city} (${d.customer.zone})\n` +
+        (d.customer.notes ? `📝 *Notas:* ${d.customer.notes}\n` : '') +
+        `\n👕 *DETALLE DEL LOTE (${d.totals.totalQty} prendas):*\n${d.itemsLines}\n\n` +
+        `💵 *Subtotal:* ${formatCOP(d.totals.subtotal)}\n` +
+        (d.totals.discountPct > 0 ? `🏷️ *Descuento (${d.totals.discountPct}%):* -${formatCOP(d.totals.discountAmt)}\n` : '') +
+        `🚚 *Envío:* ${d.totals.shippingCost === 0 ? 'GRATIS' : formatCOP(d.totals.shippingCost)}\n` +
+        `✅ *TOTAL: ${formatCOP(d.totals.grandTotal)}*`
+      );
+    }
 
-      // 1. Registro automático en Google Sheets (si el webhook está configurado)
-      if (STORE_CONFIG.googleSheetWebhookUrl) {
+    /* Pago integrado directo con Widget Oficial de Wompi */
+    async function submitOrder(event) {
+      event.preventDefault();
+      const d = getCheckoutData();
+      if (!d) return;
+
+      if (!STORE_CONFIG.googleSheetWebhookUrl) {
+        showToast('Falta conectar la URL /exec de Google Apps Script para firmar el pago seguro de Wompi.');
+        return;
+      }
+
+      if (typeof WidgetCheckout === 'undefined') {
+        showToast('No se cargó el widget de Wompi. Verifica tu conexión a internet.');
+        return;
+      }
+
+      const wompiBtn = document.getElementById('btn-submit-wompi');
+      const originalHtml = wompiBtn.innerHTML;
+      wompiBtn.disabled = true;
+      wompiBtn.innerHTML = '<span>Preparando pago seguro Wompi...</span>';
+
+      try {
         const payload = {
-          orderId,
+          orderId: d.orderId,
           timestamp: new Date().toLocaleString('es-CO'),
-          customerName: customer.name,
-          customerDoc: customer.doc,
-          customerPhone: customer.phone,
-          customerEmail: customer.email,
-          city: customer.city,
-          address: customer.address,
-          shippingZone: customer.zone,
-          notes: customer.notes,
-          totalQty: totals.totalQty,
-          polosQty: rule.polos,
-          tshirtsQty: rule.tshirts,
-          itemsDetail: itemsLines,
-          subtotal: totals.subtotal,
-          discount: totals.discountAmt,
-          shippingCost: totals.shippingCost,
-          grandTotal: totals.grandTotal,
-          status: 'Pendiente Link Wompi'
+          customerName: d.customer.name,
+          customerDoc: d.customer.doc,
+          customerPhone: d.customer.phone,
+          customerEmail: d.customer.email,
+          city: d.customer.city,
+          address: d.customer.address,
+          shippingZone: d.customer.zone,
+          notes: d.customer.notes,
+          totalQty: d.totals.totalQty,
+          polosQty: d.rule.polos,
+          tshirtsQty: d.rule.tshirts,
+          itemsDetail: d.itemsLines,
+          subtotal: d.totals.subtotal,
+          discount: d.totals.discountAmt,
+          shippingCost: d.totals.shippingCost,
+          grandTotal: d.totals.grandTotal,
+          status: 'Iniciado en Wompi'
         };
-        try {
+
+        const res = await fetch(STORE_CONFIG.googleSheetWebhookUrl, {
+          method: 'POST',
+          redirect: 'follow',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const signed = await res.json();
+        if (!signed || !signed.ok || !signed.signature) {
+          throw new Error((signed && signed.error) || 'No se recibió firma válida de Wompi');
+        }
+
+        const cleanPhone = d.customer.phone.replace(/\D/g, '').slice(-10);
+        const cleanDoc = d.customer.doc.replace(/[^\d]/g, '');
+
+        const checkout = new WidgetCheckout({
+          currency: 'COP',
+          amountInCents: signed.amountInCents,
+          reference: d.orderId,
+          publicKey: STORE_CONFIG.wompiPublicKey,
+          signature: { integrity: signed.signature },
+          customerData: {
+            email: d.customer.email,
+            fullName: d.customer.name,
+            phoneNumber: cleanPhone,
+            phoneNumberPrefix: '+57',
+            legalId: cleanDoc,
+            legalIdType: d.customer.doc.includes('-') ? 'NIT' : 'CC'
+          }
+        });
+
+        checkout.open(function (result) {
+          const tx = result && result.transaction ? result.transaction : null;
+          const status = tx ? tx.status : 'CERRADO';
+          const txId = tx ? tx.id : 'N/A';
+
+          // Actualizar estado en Google Sheets
           fetch(STORE_CONFIG.googleSheetWebhookUrl, {
             method: 'POST',
             mode: 'no-cors',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
-          });
-        } catch (err) {
-          console.warn('No se pudo registrar en Google Sheets:', err);
-        }
+            body: JSON.stringify({
+              action: 'update_status',
+              orderId: d.orderId,
+              status: status,
+              transactionId: txId,
+              customerName: d.customer.name,
+              customerPhone: d.customer.phone,
+              grandTotal: d.totals.grandTotal
+            })
+          }).catch(() => {});
+
+          const msg = buildWhatsAppMessage(d, { status, id: txId });
+          lastOrderSummary = msg;
+          const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+          document.getElementById('confirm-wa-link').href = waUrl;
+
+          if (status === 'APPROVED') {
+            document.getElementById('confirm-modal-text').innerHTML =
+              `<strong>¡Pago APROBADO en Wompi!</strong><br>Pedido: <strong>${d.orderId}</strong> · Transacción Wompi: <strong>${txId}</strong> · Total: <strong>${formatCOP(d.totals.grandTotal)}</strong>.<br>Tu orden ya quedó registrada para despacho desde planta Cali. Puedes enviarnos el comprobante por WhatsApp para seguimiento inmediato.`;
+            cart = [];
+            saveCart();
+            renderCart();
+          } else {
+            document.getElementById('confirm-modal-text').innerHTML =
+              `Estado de transacción Wompi: <strong>${status}</strong> (ID: ${txId}). Pedido: <strong>${d.orderId}</strong>. Si tuviste algún inconveniente, puedes reintentar o continuar por WhatsApp.`;
+          }
+          closeCart();
+          document.getElementById('confirm-modal').classList.add('is-open');
+        });
+      } catch (err) {
+        console.error('Error Wompi Checkout:', err);
+        showToast('Error al iniciar Wompi: verifica la URL del Apps Script.');
+      } finally {
+        wompiBtn.innerHTML = originalHtml;
+        wompiBtn.disabled = !evaluateRules().valid;
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
+    /* Respaldo: Enviar pedido directo por WhatsApp */
+    async function submitOrderWhatsApp() {
+      const d = getCheckoutData();
+      if (!d) return;
+
+      const message = buildWhatsAppMessage(d, null);
+      lastOrderSummary = message;
+
+      if (STORE_CONFIG.googleSheetWebhookUrl) {
+        fetch(STORE_CONFIG.googleSheetWebhookUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            orderId: d.orderId,
+            timestamp: new Date().toLocaleString('es-CO'),
+            customerName: d.customer.name,
+            customerDoc: d.customer.doc,
+            customerPhone: d.customer.phone,
+            customerEmail: d.customer.email,
+            city: d.customer.city,
+            address: d.customer.address,
+            shippingZone: d.customer.zone,
+            notes: d.customer.notes,
+            totalQty: d.totals.totalQty,
+            polosQty: d.rule.polos,
+            tshirtsQty: d.rule.tshirts,
+            itemsDetail: d.itemsLines,
+            subtotal: d.totals.subtotal,
+            discount: d.totals.discountAmt,
+            shippingCost: d.totals.shippingCost,
+            grandTotal: d.totals.grandTotal,
+            status: 'Pedido por WhatsApp'
+          })
+        }).catch(() => {});
       }
 
-      // 2. Abrir WhatsApp con la orden lista
       const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
       window.open(waUrl, '_blank', 'noopener,noreferrer');
 
-      // 3. Mostrar modal de confirmación
       document.getElementById('confirm-modal-text').innerHTML =
-        `Tu pedido <strong>${orderId}</strong> por <strong>${formatCOP(totals.grandTotal)}</strong> (${totals.totalQty} prendas) se abrió en WhatsApp. En minutos recibirás tu <strong>Link de Pago oficial de Wompi</strong> para pagar con PSE, Nequi, Bancolombia o Tarjeta.`;
+        `Tu pedido <strong>${d.orderId}</strong> por <strong>${formatCOP(d.totals.grandTotal)}</strong> (${d.totals.totalQty} prendas) se abrió en WhatsApp. En minutos recibirás tu <strong>Link de Pago oficial de Wompi</strong>.`;
       document.getElementById('confirm-wa-link').href = waUrl;
       closeCart();
       document.getElementById('confirm-modal').classList.add('is-open');
 
-      // Vaciar carrito tras confirmar
       cart = [];
       saveCart();
       renderCart();
