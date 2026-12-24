@@ -601,10 +601,10 @@
       <!-- Filters -->
       <div class="filters-bar">
         <div class="tabs" role="tablist">
-          <button type="button" class="tab-btn is-active" onclick="setTab('active_paid', this)">🔥 Por Alistar / En Proceso</button>
-          <button type="button" class="tab-btn" onclick="setTab('pending_payment', this)">⏳ Pendientes de Pago / WhatsApp</button>
-          <button type="button" class="tab-btn" onclick="setTab('dispatched', this)">✅ Despachados</button>
-          <button type="button" class="tab-btn" onclick="setTab('all', this)">📋 Todos</button>
+          <button type="button" class="tab-btn is-active" id="tab-active_paid" onclick="setTab('active_paid', this)">🔥 Por Alistar / En Proceso (<span id="cnt-active_paid">0</span>)</button>
+          <button type="button" class="tab-btn" id="tab-pending_payment" onclick="setTab('pending_payment', this)">⏳ Pendientes de Pago / WhatsApp (<span id="cnt-pending_payment">0</span>)</button>
+          <button type="button" class="tab-btn" id="tab-dispatched" onclick="setTab('dispatched', this)">✅ Despachados (<span id="cnt-dispatched">0</span>)</button>
+          <button type="button" class="tab-btn" id="tab-all" onclick="setTab('all', this)">📋 Todos (<span id="cnt-all">0</span>)</button>
         </div>
         <input id="search-box" class="search-input" type="search" placeholder="Buscar por # Pedido, cliente, ciudad o cédula..." oninput="renderOrders()">
       </div>
@@ -710,6 +710,10 @@
           errEl.textContent = data.error || 'PIN incorrecto. Verifica e intenta de nuevo.';
           return;
         }
+        if (!Array.isArray(data.orders)) {
+          errEl.textContent = 'Tu Google Apps Script aún tiene la versión anterior (sin lectura de pedidos). Pega el nuevo google_sheets_script.gs e implementa una "Nueva versión".';
+          return;
+        }
         activePin = pin;
         sessionStorage.setItem('acrilan_plant_pin', pin);
         allOrders = data.orders || [];
@@ -802,6 +806,17 @@
       document.getElementById('kpi-units').textContent = pendingUds;
       document.getElementById('kpi-units-breakdown').textContent = `${pendingPolos} Polos · ${pendingTshirts} T-Shirts`;
       document.getElementById('kpi-dispatched').textContent = dispatched;
+
+      const activePaidCount = toPick + prep;
+      const pendingPayCount = allOrders.filter(o => !isPaid(o) && !(o.fulfillmentStatus || '').toLowerCase().includes('despachado')).length;
+      const elA = document.getElementById('cnt-active_paid');
+      const elP = document.getElementById('cnt-pending_payment');
+      const elD = document.getElementById('cnt-dispatched');
+      const elT = document.getElementById('cnt-all');
+      if (elA) elA.textContent = activePaidCount;
+      if (elP) elP.textContent = pendingPayCount;
+      if (elD) elD.textContent = dispatched;
+      if (elT) elT.textContent = allOrders.length;
     }
 
     function setTab(tab, btn) {
