@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grupo Acrilán S.A.S. — Enlaces Oficiales | Tienda y Dotaciones B2B</title>
+  <meta name="description" content="Fábrica textil integrada en Cali (+20.000 m²). Compra lotes desde 6 prendas o cotiza dotaciones empresariales (+100 empleados) y Full Package.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --bg: #080e1a;
+      --card: #121c30;
+      --card-hover: #182640;
+      --border: rgba(148, 163, 184, 0.24);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --teal: #1f6f68;
+      --teal-bright: #2dd4bf;
+      --blue: #0f62fe;
+      --wa: #25D366;
+      --font-head: 'Montserrat', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font-body);
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(31, 111, 104, 0.34) 0%, transparent 48%),
+        radial-gradient(circle at 85% 88%, rgba(15, 98, 254, 0.24) 0%, transparent 48%),
+        var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 18px 48px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-box {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: #ffffff;
+      padding: 8px;
+      border: 2px solid var(--teal-bright);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .profile-head {
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .profile-head h1 {
+      font-family: var(--font-head);
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin: 0 0 4px;
+      letter-spacing: -0.01em;
+    }
+    .profile-handle {
+      font-family: var(--font-head);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--teal-bright);
+      letter-spacing: 0.04em;
+    }
+    .profile-bio {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 8px 0 0;
+      line-height: 1.45;
+    }
+
+    .certs-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .cert-chip {
+      font-family: var(--font-head);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(45, 212, 191, 0.12);
+      border: 1px solid rgba(45, 212, 191, 0.35);
+      color: #99f6e4;
+    }
+
+    .link-btn {
+      width: 100%;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .link-btn:hover {
+      transform: translateY(-2px);
+      background: var(--card-hover);
+      border-color: var(--teal-bright);
+    }
+
+    .link-btn.is-featured {
+      background: linear-gradient(135deg, #1f6f68 0%, #0f62fe 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 30px -8px rgba(15, 98, 254, 0.55);
+    }
+    .link-btn.is-featured:hover {
+      filter: brightness(1.06);
+    }
+
+    .link-btn.is-wa {
+      background: linear-gradient(135deg, rgba(37, 211, 102, 0.22) 0%, rgba(26, 168, 80, 0.16) 100%);
+      border-color: rgba(37, 211, 102, 0.55);
+    }
+
+    .icon-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .link-text {
+      flex: 1;
+      text-align: left;
+    }
+    .link-title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 0.92rem;
+      display: block;
+      line-height: 1.25;
+    }
+    .link-sub {
+      font-size: 0.74rem;
+      color: rgba(248, 250, 252, 0.82);
+      display: block;
+      margin-top: 2px;
+    }
+    .arrow {
+      opacity: 0.8;
+      flex-shrink: 0;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+    .footer-note a {
+      color: var(--teal-bright);
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="avatar-box">
+      <img src="assets/logo.jpg" alt="Logo Grupo Acrilán S.A.S.">
+    </div>
+
+    <div class="profile-head">
+      <h1>Grupo Acrilán S.A.S.</h1>
+      <span class="profile-handle">@grupoacrilan.co · PLANTA CALI, COLOMBIA</span>
+      <p class="profile-bio">
+        Fábrica textil vertical (+20.000 m² · 7.2M prendas/año). Polos Piqué 200g y T-Shirts 100% algodón directo de planta.
+      </p>
+    </div>
+
+    <div class="certs-strip">
+      <span class="cert-chip">ISO 9001:2015</span>
+      <span class="cert-chip">SMETA</span>
+      <span class="cert-chip">DISNEY FAMA</span>
+      <span class="cert-chip">ENVÍOS A TODA COLOMBIA</span>
+    </div>
+
+    <!-- 1. Tienda Directa B2C / Pymes -->
+    <a href="tienda.html" class="link-btn is-featured">
+      <div class="icon-circle">
+        <i data-lucide="shopping-bag" width="22" height="22"></i>
+      </div>
+      <div class="link-text">
+        <span class="link-title">Comprar Lote desde 6 Prendas</span>
+        <span class="link-sub">Polos 200g y T-Shirts 155g/180g · Paga con Wompi (PSE, Nequi, Tarjeta)</span>
+      </div>
+      <i data-lucide="chevron-right" width="18" height="18" class="arrow"></i>
+    </a>
+
+    <!-- 2. Dotaciones B2B +100 empleados -->
+    <a href="index.html" class="link-btn">
+      <div class="icon-circle" style="color: var(--teal-bright);">
+        <i data-lucide="building-2" width="22" height="22"></i>
+      </div>
+      <div class="link-text">
+        <span class="link-title">Dotaciones Empresas (+100 Empleados) y Full Package</span>
+        <span class="link-sub">Entregas legales CST · Bordado/Estampado in-house · Muestras físicas</span>
+      </div>
+      <i data-lucide="chevron-right" width="18" height="18" class="arrow"></i>
+    </a>
+
+    <!-- 3. WhatsApp Directo -->
+    <a href="https://wa.me/573022966045?text=Hola%20Grupo%20Acril%C3%A1n,%20vengo%20de%20TikTok%20(@grupoacrilan.co)%20y%20quiero%20informaci%C3%B3n%20sobre%20lotes%20y%20dotaciones" target="_blank" rel="noopener" class="link-btn is-wa">
+      <div class="icon-circle" style="color: #86efac;">
+        <i data-lucide="message-circle" width="22" height="22"></i>
+      </div>
+      <div class="link-text">
+        <span class="link-title">Hablar por WhatsApp Directo</span>
+        <span class="link-sub">Asesoría rápida de lotes, bordado y precios · +57 302 296 6045</span>
+      </div>
+      <i data-lucide="external-link" width="17" height="17" class="arrow"></i>
+    </a>
+
+    <!-- 4. Catálogo PDF -->
+    <a href="assets/catalogo_acrilan.pdf" target="_blank" download="Catalogo_Grupo_Acrilan.pdf" class="link-btn">
+      <div class="icon-circle" style="color: #93c5fd;">
+        <i data-lucide="file-down" width="22" height="22"></i>
+      </div>
+      <div class="link-text">
+        <span class="link-title">Descargar Catálogo Oficial PDF</span>
+        <span class="link-sub">Referencias en inventario liso, carta de colores y medidas</span>
+      </div>
+      <i data-lucide="download" width="17" height="17" class="arrow"></i>
+    </a>
+
+    <!-- 5. TikTok Oficial -->
+    <a href="https://www.tiktok.com/@grupoacrilan.co" target="_blank" rel="noopener" class="link-btn">
+      <div class="icon-circle">
+        <i data-lucide="video" width="20" height="20"></i>
+      </div>
+      <div class="link-text">
+        <span class="link-title">Síguenos en TikTok (@grupoacrilan.co)</span>
+        <span class="link-sub">Videos desde nuestra planta textil en Cali</span>
+      </div>
+      <i data-lucide="external-link" width="17" height="17" class="arrow"></i>
+    </a>
+
+    <p class="footer-note">
+      Textiles Acrilán S.A.S. · NIT 800.027.656-0 · Calle 11 # 22-91, Cali, Colombia
+    </p>
+  </main>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
